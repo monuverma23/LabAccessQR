@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "Messages sent through the contact form",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "subject", "message", "createdAt"]
+    },
+    "SportsEvent": {
+      "title": "Sports Event",
+      "description": "College sports events and matches",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "location": { "type": "string" },
+        "type": { "type": "string", "enum": ["Tournament", "Match", "Practice"] }
+      },
+      "required": ["title", "date", "location", "type"]
+    },
+    "PlayerRegistration": {
+      "title": "Player Registration",
+      "description": "Player information for event signups",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "sport": { "type": "string" },
+        "experience": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "sport", "createdAt"]
+    }
+  },
+  "firestore": {
+    "contactMessages": {
+      "schema": "ContactMessage",
+      "description": "Collection of contact form submissions"
+    },
+    "sportsEvents": {
+      "schema": "SportsEvent",
+      "description": "Collection of university sports events"
+    },
+    "registrations": {
+      "schema": "PlayerRegistration",
+      "description": "Athlete signups for various sports"
+    }
+  }
+}

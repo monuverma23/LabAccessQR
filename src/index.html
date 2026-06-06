@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Event Website</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>New Imperial College Event</h1>
+        <p>Celebrating creativity, culture and community.</p>
+      </div>
+      <nav class="site-nav">
+        <a href="#about">About</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <h2>Welcome to the Annual College Fest</h2>
+        <p>Join us for workshops, performances, competitions, and unforgettable campus moments.</p>
+        <a class="button" href="#contact">Book Your Spot</a>
+      </div>
+    </section>
+
+    <section id="about" class="container section-card">
+      <h3>About The Event</h3>
+      <p>Our college event brings together students, faculty, and local artists for three days of innovation and celebration. Explore technical exhibits, cultural performances, and food stalls while making new friends.</p>
+    </section>
+
+    <section id="schedule" class="container cards-grid">
+      <article class="card">
+        <h4>Workshops</h4>
+        <p>Hands-on sessions on coding, design, robotics, and entrepreneurship led by experts.</p>
+      </article>
+      <article class="card">
+        <h4>Performances</h4>
+        <p>Music, dance, drama, and spoken word performances from student groups and guests.</p>
+      </article>
+      <article class="card">
+        <h4>Competitions</h4>
+        <p>Test your skills in debates, quiz bowls, hackathons, and fine arts contests.</p>
+      </article>
+    </section>
+
+    <section id="contact" class="container section-card contact-section">
+      <div>
+        <h3>Contact & Registration</h3>
+        <p>Submit your details and we will reserve your seat at the event.</p>
+      </div>
+      <form id="contactForm" class="contact-form">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your email" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Message or questions"></textarea>
+
+        <button type="submit">Send Registration</button>
+        <p id="formResponse" class="form-response"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 New Delhi College Event. Built for a modern web experience.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
