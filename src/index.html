@@ -3,79 +3,143 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>College Event Website</title>
+  <meta name="description" content="QR-based lab lookup portal for roll number to lab allocation." />
+  <title>LabAccessQR</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <h1>New Imperial College Event</h1>
-        <p>Celebrating creativity, culture and community.</p>
-      </div>
-      <nav class="site-nav">
-        <a href="#about">About</a>
-        <a href="#schedule">Schedule</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <div class="background-orb background-orb-one"></div>
+  <div class="background-orb background-orb-two"></div>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-content">
-        <h2>Welcome to the Annual College Fest</h2>
-        <p>Join us for workshops, performances, competitions, and unforgettable campus moments.</p>
-        <a class="button" href="#contact">Book Your Spot</a>
+  <main class="app-shell">
+    <section class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">LabAccessQR</p>
+        <h1>Scan a QR code, enter your roll number, and see your lab instantly.</h1>
+        <p class="lede">
+          Admin uploads a CSV or text-based PDF mapping file, generates a unique QR login link, and students get a simple,
+          secure roll-to-lab lookup on any device.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#student-panel">Student access</a>
+          <a class="button button-secondary" href="#admin-panel">Admin tools</a>
+        </div>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric">
+          <span id="metricRecords" class="metric-value">0</span>
+          <span class="metric-label">records loaded</span>
+        </div>
+        <div class="metric">
+          <span id="metricSession" class="metric-value">0</span>
+          <span class="metric-label">active session</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">1</span>
+          <span class="metric-label">lookup result</span>
+        </div>
       </div>
     </section>
 
-    <section id="about" class="container section-card">
-      <h3>About The Event</h3>
-      <p>Our college event brings together students, faculty, and local artists for three days of innovation and celebration. Explore technical exhibits, cultural performances, and food stalls while making new friends.</p>
-    </section>
+    <section class="dashboard-grid">
+      <article id="admin-panel" class="panel card admin-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-tag">Admin panel</p>
+            <h2>Upload mapping and share login QR</h2>
+          </div>
+          <span id="sessionChip" class="chip chip-warning">Preparing session</span>
+        </div>
 
-    <section id="schedule" class="container cards-grid">
-      <article class="card">
-        <h4>Workshops</h4>
-        <p>Hands-on sessions on coding, design, robotics, and entrepreneurship led by experts.</p>
+        <p class="card-copy">
+          Upload a CSV or searchable PDF with roll numbers and lab numbers. The QR code encodes a session link that students use to unlock the lookup form.
+        </p>
+
+        <label class="file-dropzone" for="mappingFile">
+          <input id="mappingFile" type="file" accept=".csv,.pdf,.txt" />
+          <strong>Choose mapping file</strong>
+          <span>CSV, PDF, or TXT with roll-to-lab rows</span>
+        </label>
+
+        <div class="admin-actions">
+          <button id="regenerateQrButton" class="button button-primary" type="button">Regenerate QR</button>
+          <button id="copyLinkButton" class="button button-secondary" type="button">Copy share link</button>
+          <button id="downloadTemplateButton" class="button button-ghost" type="button">Download template</button>
+        </div>
+
+        <div class="upload-status-wrap">
+          <p id="uploadStatus" class="upload-status">Waiting for a file upload.</p>
+          <p id="mappingSummary" class="mapping-summary">No records loaded yet.</p>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-frame">
+            <img id="qrImage" alt="QR code for student login" />
+            <div id="qrFallback" class="qr-fallback" hidden></div>
+          </div>
+          <div class="qr-details">
+            <p class="qr-label">Share link</p>
+            <p id="loginLink" class="share-link"></p>
+            <p class="helper-text">Students can scan this QR or open the link directly on their device.</p>
+          </div>
+        </div>
       </article>
-      <article class="card">
-        <h4>Performances</h4>
-        <p>Music, dance, drama, and spoken word performances from student groups and guests.</p>
+
+      <article id="student-panel" class="panel card student-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-tag">Student access</p>
+            <h2>Roll number lookup</h2>
+          </div>
+          <span id="authChip" class="chip chip-neutral">Scan QR to unlock</span>
+        </div>
+
+        <p id="studentHint" class="card-copy">
+          Scan the active QR code. When the link opens with the session token, the roll lookup form becomes available.
+        </p>
+
+        <form id="lookupForm" class="lookup-form">
+          <label for="rollInput">Roll number</label>
+          <div class="lookup-row">
+            <input id="rollInput" type="text" placeholder="Enter roll number" autocomplete="off" />
+            <button id="lookupButton" class="button button-primary" type="submit">Find lab</button>
+          </div>
+        </form>
+
+        <div id="resultPanel" class="result-panel result-empty">
+          <span class="result-kicker">Result</span>
+          <h3>Waiting for a roll number.</h3>
+          <p>Authenticate with the QR first, then enter the pre-assigned roll number to reveal the lab.</p>
+        </div>
       </article>
-      <article class="card">
-        <h4>Competitions</h4>
-        <p>Test your skills in debates, quiz bowls, hackathons, and fine arts contests.</p>
+
+      <article class="panel card preview-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-tag">Imported data</p>
+            <h2>Preview</h2>
+          </div>
+          <span id="fileChip" class="chip chip-neutral">No import yet</span>
+        </div>
+        <div id="mappingPreview" class="preview-list"></div>
       </article>
-    </section>
 
-    <section id="contact" class="container section-card contact-section">
-      <div>
-        <h3>Contact & Registration</h3>
-        <p>Submit your details and we will reserve your seat at the event.</p>
-      </div>
-      <form id="contactForm" class="contact-form">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" placeholder="Your name" required />
-
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="Your email" required />
-
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="4" placeholder="Message or questions"></textarea>
-
-        <button type="submit">Send Registration</button>
-        <p id="formResponse" class="form-response"></p>
-      </form>
+      <article class="panel card flow-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-tag">Flow</p>
+            <h2>How the portal works</h2>
+          </div>
+        </div>
+        <ol class="flow-list">
+          <li>Admin uploads a CSV or PDF mapping file with roll numbers and lab numbers.</li>
+          <li>The portal stores the mapping locally and generates a new QR login session.</li>
+          <li>Students scan the QR, enter their roll number, and see the assigned lab immediately.</li>
+        </ol>
+      </article>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2026 New Delhi College Event. Built for a modern web experience.</p>
-    </div>
-  </footer>
 
   <script src="script.js"></script>
 </body>
